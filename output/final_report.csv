@@ -1,16 +1,12 @@
 file_name,processing_status,customer_name,email,phone,complaint_category,is_complaint,escalation_required,supporting_document_available,overall_case_status,error_message
 complaint_001.pdf,success,Priya Sharma,priya.sharma@email.com,+91-9876543210,Billing,True,True,True,In Progress,
 complaint_001.txt,success,Priya Sharma,priya.sharma@email.com,+91-9876543210,Billing,True,True,True,In Progress,
-complaint_002.pdf,success,Rajesh Kumar Verma,rajesh.verma@techsolutions.in,044-23456789,Technical,True,True,False,Escalated,
-complaint_002.txt,partial,Rajesh Kumar Verma,rajesh.verma@techsolutions.in,044-23456789,Technical,True,True,False,Escalated,"Email/summary generation failed: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+complaint_002.pdf,partial,Rajesh Kumar Verma,rajesh.verma@techsolutions.in,044-23456789,Technical,True,True,False,Escalated,"Email/summary generation failed: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
-complaint_003.docx,failed,,,,,,,,,"Extraction failed: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+complaint_002.txt,success,Rajesh Kumar Verma,rajesh.verma@techsolutions.in,044-23456789,Technical,True,True,False,Escalated,
+complaint_003.docx,success,Anita Desai,anita.desai92@gmail.com,9988776655,Delivery,True,True,True,Open,
+complaint_003.txt,partial,Anita Desai,anita.desai92@gmail.com,9988776655,Delivery,True,True,True,Open,"Email/summary generation failed: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
-complaint_003.txt,failed,,,,,,,,,"Extraction failed: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
-For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
-complaint_004.docx,failed,,,,,,,,,"Extraction failed: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
-For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
-complaint_004.txt,failed,,,,,,,,,"Extraction failed: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
-For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
-complaint_005.txt,failed,,,,,,,,,"Extraction failed: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
-For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+complaint_004.docx,success,Mohammad Irfan Khan,m.irfan.khan@outlook.com,7700112233,Product Quality,True,False,True,Resolved,
+complaint_004.txt,success,Mohammad Irfan Khan,m.irfan.khan@outlook.com,7700112233,Product Quality,True,False,True,Resolved,
+complaint_005.txt,success,Sunita Raghunathan,sunita.r@yahoo.in,080-55667788,Customer Service,True,True,True,Open,

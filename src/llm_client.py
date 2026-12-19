@@ -1,3 +1,4 @@
+import asyncio
 import json
 import logging
 from abc import ABC, abstractmethod
@@ -110,46 +111,52 @@ class GeminiClient(BaseLLMClient):
 # ---------------------------------------------------------------------------
 class GroqClient(BaseLLMClient):
     _BASE = "https://api.groq.com/openai/v1/chat/completions"
+    _MAX_RETRIES = 4
+    _RETRY_BACKOFF = 15  # seconds to wait on 429
 
     def __init__(self, api_key: str, model: str):
         self._api_key = api_key
         self._model = model
         self._headers = {"Authorization": f"Bearer {api_key}"}
 
-    async def complete(self, system_prompt: str, user_prompt: str) -> str:
-        async with httpx.AsyncClient(timeout=60.0) as client:
-            response = await client.post(
-                self._BASE,
-                headers=self._headers,
-                json={
-                    "model": self._model,
-                    "messages": [
-                        {"role": "system", "content": system_prompt},
-                        {"role": "user", "content": user_prompt},
-                    ],
-                },
-            )
+    async def _post(self, payload: dict) -> dict:
+        """POST with automatic retry on 429 rate-limit responses."""
+        for attempt in range(self._MAX_RETRIES):
+            async with httpx.AsyncClient(timeout=60.0) as client:
+                response = await client.post(
+                    self._BASE, headers=self._headers, json=payload
+                )
+            if response.status_code == 429:
+                wait = int(response.headers.get("retry-after", self._RETRY_BACKOFF))
+                logger.warning(f"Groq rate limit hit — waiting {wait}s (attempt {attempt + 1})")
+                await asyncio.sleep(wait)
+                continue
             response.raise_for_status()
-            return response.json()["choices"][0]["message"]["content"]
+            return response.json()
+        response.raise_for_status()  # raise after all retries exhausted
+
+    async def complete(self, system_prompt: str, user_prompt: str) -> str:
+        result = await self._post({
+            "model": self._model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+        })
+        return result["choices"][0]["message"]["content"]
 
     async def complete_structured(
         self, system_prompt: str, user_prompt: str
     ) -> dict:
-        async with httpx.AsyncClient(timeout=60.0) as client:
-            response = await client.post(
-                self._BASE,
-                headers=self._headers,
-                json={
-                    "model": self._model,
-                    "messages": [
-                        {"role": "system", "content": system_prompt},
-                        {"role": "user", "content": user_prompt},
-                    ],
-                    "response_format": {"type": "json_object"},
-                },
-            )
-            response.raise_for_status()
-            return json.loads(response.json()["choices"][0]["message"]["content"])
+        result = await self._post({
+            "model": self._model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "response_format": {"type": "json_object"},
+        })
+        return json.loads(result["choices"][0]["message"]["content"])
 
 
 # ---------------------------------------------------------------------------

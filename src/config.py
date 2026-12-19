@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     MAX_CONCURRENT_DOCS: int = 2
     # Max retries for failed LLM JSON parsing
     MAX_RETRIES: int = 2
+    # Seconds to stagger document start times (avoids API rate limits)
+    REQUEST_DELAY_SECONDS: float = 4.0
 
     model_config = {"env_file": ".env", "extra": "ignore"}
 

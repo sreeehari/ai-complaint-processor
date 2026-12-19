@@ -1,0 +1,12 @@
+{
+  "customer_name": "Sunita Raghunathan",
+  "email": "sunita.r@yahoo.in",
+  "phone": "080-55667788",
+  "complaint_category": "Customer Service",
+  "issue_description": "Unprofessional staff behavior and provision of incorrect upgrade fee information during a scheduled account upgrade appointment",
+  "resolution_provided": null,
+  "is_complaint": true,
+  "escalation_required": true,
+  "supporting_document_available": true,
+  "overall_case_status": "Open"
+}

@@ -1,0 +1,12 @@
+{
+  "customer_name": "Mohammad Irfan Khan",
+  "email": "m.irfan.khan@outlook.com",
+  "phone": "7700112233",
+  "complaint_category": "Product Quality",
+  "issue_description": "Left earbud stopped working and charging case hinge cracked within two weeks of purchase",
+  "resolution_provided": "Replacement unit approved and dispatched",
+  "is_complaint": true,
+  "escalation_required": false,
+  "supporting_document_available": true,
+  "overall_case_status": "Resolved"
+}

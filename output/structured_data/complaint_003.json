@@ -1,0 +1,12 @@
+{
+  "customer_name": "Anita Desai",
+  "email": "anita.desai92@gmail.com",
+  "phone": "9988776655",
+  "complaint_category": "Delivery",
+  "issue_description": "Order not delivered after 12 days and marked 'Out for Delivery', exceeding the promised delivery date.",
+  "resolution_provided": null,
+  "is_complaint": true,
+  "escalation_required": true,
+  "supporting_document_available": true,
+  "overall_case_status": "Open"
+}

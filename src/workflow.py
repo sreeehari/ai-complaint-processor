@@ -80,9 +80,11 @@ async def process_all_documents(
 
     semaphore = asyncio.Semaphore(settings.MAX_CONCURRENT_DOCS)
 
-    async def _guarded(doc_info: dict) -> ProcessedDocument:
+    async def _guarded(doc_info: dict, index: int) -> ProcessedDocument:
+        # Stagger requests to avoid API rate limits (e.g. Groq: 30 req/min)
+        await asyncio.sleep(index * settings.REQUEST_DELAY_SECONDS)
         async with semaphore:
             return await process_single_document(llm_client, doc_info)
 
-    tasks = [_guarded(d) for d in doc_infos]
+    tasks = [_guarded(d, i) for i, d in enumerate(doc_infos)]
     return list(await asyncio.gather(*tasks))

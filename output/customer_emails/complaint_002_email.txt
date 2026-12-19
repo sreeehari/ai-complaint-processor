@@ -1,14 +1,14 @@
-Subject: Update on Your CloudStorage Pro Service Outage  
+Subject: Update on Your Cloud Storage Access Issue (Ticket #INF-2026-9981)
 
 Dear Rajesh Kumar Verma,
 
-Thank you for bringing the outage affecting all 50 of your users to our attention. We understand how critical access to CloudStorage Pro is for your operations, and we sincerely apologize for the inconvenience caused by the CS‑500 internal server error.
+Thank you for bringing the access problem to our attention. We understand how critical it is for all 50 of your users to be able to reach the cloud storage platform, and we’re sorry for the disruption you’re experiencing.
 
-Our engineering team is actively reviewing the issue, and the case has been escalated for priority handling. We are working to restore service as quickly as possible.
+Our records show that the users are encountering error CS‑500, which has prevented access to the service. We have escalated this incident to our Level 3 infrastructure team and created ticket **#INF-2026-9981** for further investigation.
 
-We will keep you informed of our progress and provide another update within the next few hours, or sooner if we have a resolution.
+At this stage the case is **Escalated**, and the specialist team is actively working on a resolution. We will keep you informed of progress and notify you as soon as the service is restored.
 
-Thank you for your patience and understanding.
+If you have any additional information or questions in the meantime, please feel free to reply to this email.
 
 Sincerely,  
 Customer Support Team
