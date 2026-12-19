@@ -8,31 +8,50 @@ An end-to-end, production-oriented GenAI batch workflow that ingests customer co
 
 ## Table of Contents
 
-1. [Project Overview](#1-project-overview)
-2. [Architecture](#2-architecture)
-3. [Tech Stack](#3-tech-stack)
-4. [Prerequisites](#4-prerequisites)
-5. [Step-by-Step Installation](#5-step-by-step-installation)
-6. [Configuration — LLM Provider Setup](#6-configuration--llm-provider-setup)
-7. [Generating Sample Data](#7-generating-sample-data)
-8. [Running the Application](#8-running-the-application)
-9. [Expected Output](#9-expected-output)
-10. [Project Structure](#10-project-structure)
-11. [Concepts Demonstrated](#11-concepts-demonstrated)
-12. [Submission Checklist](#12-submission-checklist)
+1. [Problem Statement](#1-problem-statement)
+2. [Solution Overview](#2-solution-overview)
+3. [Architecture](#3-architecture)
+4. [Key Design Decisions](#4-key-design-decisions)
+5. [Tech Stack](#5-tech-stack)
+6. [Prerequisites](#6-prerequisites)
+7. [Step-by-Step Installation](#7-step-by-step-installation)
+8. [Configuration — LLM Provider Setup](#8-configuration--llm-provider-setup)
+9. [Generating Sample Data](#9-generating-sample-data)
+10. [Running the Application](#10-running-the-application)
+11. [Sample Inputs](#11-sample-inputs)
+12. [Sample Outputs](#12-sample-outputs)
+13. [Project Structure](#13-project-structure)
+14. [Concepts Demonstrated](#14-concepts-demonstrated)
+15. [Limitations](#15-limitations)
+16. [Demo](#16-demo)
+17. [Submission Checklist](#17-submission-checklist)
 
 ---
 
-## 1. Project Overview
+## 1. Problem Statement
 
-### Business Scenario
+Businesses receive large volumes of customer complaints in unstructured document formats (PDF, DOCX, plain text). Processing these manually is slow, inconsistent, and error-prone. Customer service teams struggle to:
+
+- Extract key information consistently across different document formats
+- Draft professional, personalised responses at scale
+- Give management a consolidated, actionable view of open cases
+- Prioritise escalations quickly
+
+There is a clear need for an **automated, AI-powered pipeline** that can ingest complaint documents in bulk, extract structured case data, generate appropriate responses, and produce management-ready summaries — without requiring human effort for each document.
+
+---
+
+## 2. Solution Overview
+
 An AI-powered **Customer Complaint Case Processing System** that automatically processes complaint documents from a local `data/` folder. For every document the system:
 
-1. **Extracts** structured case information using an LLM (customer name, issue, status, escalation flag, etc.)
-2. **Generates** a professional customer response email
-3. **Produces** a concise internal management case summary
+1. **Ingests** the document — supports `.txt`, `.pdf`, and `.docx` formats
+2. **Extracts** structured case information using an LLM (customer name, contact, issue, status, escalation flag, etc.) validated through a Pydantic schema
+3. **Generates** a professional customer response email tailored to the specific case
+4. **Produces** a concise internal management case summary with recommended next actions
+5. **Reports** a consolidated CSV across all processed documents
 
-All three tasks use separate, clearly defined LLM calls — not one monolithic prompt — demonstrating proper workflow orchestration.
+All three AI tasks use separate, purpose-built LLM calls — not one monolithic prompt — demonstrating proper workflow orchestration.
 
 ### Input → Output
 
@@ -45,7 +64,7 @@ data/complaint_003.docx         output/case_summaries/complaint_003_summary.txt
 
 ---
 
-## 2. Architecture
+## 3. Architecture
 
 ```
                     ┌──────────────────────────┐
@@ -90,15 +109,24 @@ data/complaint_003.docx         output/case_summaries/complaint_003_summary.txt
                     └────────────────────────────┘
 ```
 
-**Key design decisions:**
-- Steps 2 and 3 (email + summary) run **in parallel** per document using `asyncio.gather`
-- Multiple documents processed concurrently via `asyncio.Semaphore`
-- Three separate, purpose-built LLM calls — not one large prompt
-- All LLM responses validated through Pydantic models
+---
+
+## 4. Key Design Decisions
+
+| Decision | Rationale |
+|---|---|
+| **3 separate LLM calls per document** | Extraction, email, and summary require different system prompts, temperature settings and output formats. A single call would produce lower-quality results and make the code harder to maintain. |
+| **Email + Summary run in parallel (`asyncio.gather`)** | Both tasks depend only on the extracted case — not on each other. Running them in parallel halves the wall-clock time per document. |
+| **Batch concurrency via `asyncio.Semaphore`** | Prevents overwhelming the LLM API with too many simultaneous requests while still processing multiple documents concurrently. Configurable via `MAX_CONCURRENT_DOCS`. |
+| **Pydantic for structured output** | Raw LLM JSON is validated against a typed schema before any downstream use. Invalid or missing fields raise clear errors that trigger a retry. |
+| **Provider-agnostic LLM client (`BaseLLMClient`)** | Swapping providers (Groq → OpenAI → Ollama) requires only a one-line `.env` change — no code changes. Supports four providers out of the box. |
+| **Retry logic in extractor** | LLMs occasionally return malformed JSON. The extractor retries up to `MAX_RETRIES` times with a clearer prompt before marking the document as failed — avoiding silent data loss. |
+| **All configuration via `.env`** | No hard-coded API keys, paths, or model names anywhere in the source code. The `.env.example` file documents every variable. |
+| **Per-document error isolation** | A single document failure does not stop the entire batch. Each document's result carries its own `processing_status` and `error_message`. |
 
 ---
 
-## 3. Tech Stack
+## 5. Tech Stack
 
 | Component | Technology |
 |---|---|
@@ -116,7 +144,7 @@ data/complaint_003.docx         output/case_summaries/complaint_003_summary.txt
 
 ---
 
-## 4. Prerequisites
+## 6. Prerequisites
 
 - **Python 3.10 or higher** — check with `python3 --version`
 - **Git** — to clone/submit the repository
@@ -128,7 +156,7 @@ data/complaint_003.docx         output/case_summaries/complaint_003_summary.txt
 
 ---
 
-## 5. Step-by-Step Installation
+## 7. Step-by-Step Installation
 
 ### Step 1 — Clone or Download the Project
 
@@ -193,7 +221,7 @@ Now edit `.env` with your chosen LLM provider settings (see Section 6).
 
 ---
 
-## 6. Configuration — LLM Provider Setup
+## 8. Configuration — LLM Provider Setup
 
 Open `.env` in any text editor and fill in the values for your chosen provider.
 
@@ -284,7 +312,7 @@ GEMINI_API_KEY=your_key_here
 
 ---
 
-## 7. Generating Sample Data
+## 9. Generating Sample Data
 
 The `data/` folder already contains 5 complaint `.txt` files. To also create `.pdf` and `.docx` versions (demonstrating multi-format support), run:
 
@@ -315,7 +343,7 @@ Done. Files in data/:
 
 ---
 
-## 8. Running the Application
+## 10. Running the Application
 
 With your virtual environment activated and `.env` configured:
 
@@ -349,7 +377,23 @@ The pipeline will:
 
 ---
 
-## 9. Expected Output
+## 11. Sample Inputs
+
+The `data/` folder contains five realistic complaint documents covering different categories:
+
+| File | Customer | Category | Escalation |
+|---|---|---|---|
+| `complaint_001.txt/.pdf` | Priya Sharma | Billing — duplicate subscription charge of INR 1,499 | No |
+| `complaint_002.txt/.pdf` | Rajesh Kumar Verma | Technical — cloud storage completely inaccessible, 50 users blocked | Yes |
+| `complaint_003.txt/.docx` | Anita Desai | Delivery — order lost in transit, 6 days past promised date | No |
+| `complaint_004.txt/.docx` | Mohammad Irfan Khan | Product Quality — defective earbuds within warranty period | No |
+| `complaint_005.txt` | Sunita Raghunathan | Customer Service — rude branch staff, incorrect fee quoted | Yes |
+
+Each document contains: customer name, contact details, product/service info, complaint description, resolution details, and agent notes — written in natural, unstructured prose to simulate real-world input.
+
+---
+
+## 12. Sample Outputs
 
 ### output/structured_data/complaint_001.json
 ```json
@@ -429,7 +473,7 @@ to prevent recurrence. Accounts team to process overdraft reimbursement.
 
 ---
 
-## 10. Project Structure
+## 13. Project Structure
 
 ```
 complaint-processor/
@@ -473,7 +517,7 @@ complaint-processor/
 
 ---
 
-## 11. Concepts Demonstrated
+## 14. Concepts Demonstrated
 
 | Requirement | Implementation |
 |---|---|
@@ -493,7 +537,40 @@ complaint-processor/
 
 ---
 
-## 12. Submission Checklist
+## 15. Limitations
+
+| Limitation | Detail |
+|---|---|
+| **No persistent storage** | Outputs are written to local files only. There is no database, queue, or cloud storage integration. |
+| **Single-machine batch** | Documents must be placed manually in `data/`. There is no folder-watch or real-time trigger mechanism. |
+| **OAuth2 token expiry (Gemini)** | The `AQ.` key format issued by some Google AI Studio accounts is an OAuth2 token that expires in ~1 hour. The Groq or Ollama provider avoids this issue. |
+| **Rate limits** | Groq's free tier allows 100 requests/day and 30 req/min. Processing more than ~33 documents at once may hit the rate limit. |
+| **LLM accuracy** | Structured extraction depends on prompt quality and model capability. Fields may occasionally be misclassified for ambiguous or poorly formatted input documents. |
+| **No deduplication** | If the same document is placed in `data/` twice under different names, it will be processed twice. |
+| **English only** | Prompts and expected document language are English. Documents in other languages will produce degraded results. |
+
+---
+
+## 16. Demo
+
+### Option A — Run It Yourself (Recommended)
+Follow Sections 7–10 to install and run the pipeline. The full run on 9 documents takes under 2 minutes with Groq.
+
+### Option B — Demo Video
+Record a short screen capture (3–5 minutes) showing:
+1. The `data/` folder with input files
+2. `python main.py` running in the terminal
+3. The final log showing `Success: 9`
+4. Opening one output file from each of `structured_data/`, `customer_emails/`, `case_summaries/`
+5. Opening `final_report.csv`
+
+**Free screen recording tools:**
+- macOS: `Cmd + Shift + 5` → Record Selected Portion
+- Upload to Google Drive or YouTube (unlisted) and include the link in your submission
+
+---
+
+## 17. Submission Checklist
 
 Before submitting, verify the following:
 
