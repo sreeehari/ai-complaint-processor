@@ -550,6 +550,18 @@ complaint-processor/
 
 ---
 
+## 16. Demo
+
+A full pipeline screen recording is attached to the [v1.0 GitHub Release](https://github.com/sreeehari/ai-complaint-processor/releases/tag/v1.0).
+
+The recording walks through:
+1. Input documents in `data/` (`.txt`, `.pdf`, `.docx` formats)
+2. Running `python main.py` — live LLM extraction + parallel email/summary generation
+3. Output files: structured JSON, customer emails, management summaries
+4. Final `output/final_report.csv` with all results consolidated
+
+---
+
 ## Quick Reference
 
 ```bash
