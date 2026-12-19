@@ -1,0 +1,65 @@
+Product Quality Complaint
+=========================
+Date             : December 11, 2026
+Complaint Ref    : PQ-2026-DEL-004
+
+CUSTOMER INFORMATION
+--------------------
+Name    : Mohammad Irfan Khan
+Email   : m.irfan.khan@outlook.com
+Mobile  : 7700112233
+
+PURCHASE DETAILS
+----------------
+Product         : AirMax Wireless Earbuds – Model AME-Pro X (Black)
+Purchase Date   : November 20, 2026
+Invoice Number  : INV-2026-DEL-54321
+Purchase Channel: Official Website (online)
+Price Paid      : INR 3,999 (including GST)
+Warranty        : 1 Year from date of purchase
+
+COMPLAINT DESCRIPTION
+---------------------
+I purchased the AirMax Wireless Earbuds AME-Pro X on November 20, 2026. Within
+the first week of normal use, the left earbud began cutting out intermittently
+during calls and music playback. By the second week (approximately December 4),
+the left earbud stopped working entirely – no audio output whatsoever.
+
+Additionally, the charging case hinge cracked and broke on the third day of use
+(approximately November 23) under normal handling. The case lid no longer closes
+securely, preventing proper charging alignment.
+
+I believe these are manufacturing defects, not user damage. The earbuds were
+used only indoors, stored in the case when not in use, and never exposed to
+water or physical impact.
+
+Background: I have purchased four previous products from this brand over the
+past three years (invoice history available on my account). This is the first
+time I have experienced quality issues.
+
+RESOLUTION REQUEST
+------------------
+1. Primary preference: Replacement unit (same model or equivalent).
+2. Secondary preference: Full refund of INR 3,999 if replacement is unavailable.
+The product is within the 1-year warranty period and the defects are clearly
+covered under the warranty terms.
+
+SUPPORTING EVIDENCE
+-------------------
+Video evidence of the non-functional left earbud and broken hinge has been
+uploaded to the support portal (Reference: VID-54321-KHAN). Video clearly shows
+the defect and confirms no physical damage.
+
+-------------------------------------------------------------------
+AGENT NOTES (Internal Use Only)
+-------------------------------------------------------------------
+Customer account verified – purchase confirmed (Invoice INV-2026-DEL-54321).
+Video evidence reviewed by QA team (VID-54321-KHAN). QA assessment: confirmed
+manufacturing defect in left driver unit and hinge assembly – batch AME-PRO-X-
+NOV2026 has known QA flag.
+
+Action: Replacement unit approved under warranty. Dispatch within 3–5 business
+days. QA team to flag batch for internal review.
+
+Resolution : Replacement approved and dispatched
+Case Status : Resolved

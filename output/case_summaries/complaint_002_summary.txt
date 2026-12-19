@@ -1,0 +1,14 @@
+**CASE OVERVIEW:**  
+Rajesh Kumar Verma reported a technical outage affecting all 50 of his users who are unable to access the CloudStorage Pro platform.
+
+**KEY ISSUE:**  
+Every login attempt returns error code CS‑500 (internal server error), resulting in a complete service interruption.
+
+**ACTION TAKEN:**  
+The incident has been escalated; no resolution has been provided to the customer to date.
+
+**CURRENT STATUS:**  
+Escalated and pending; the problem remains unresolved for all 50 users.
+
+**RECOMMENDED NEXT ACTION:**  
+Assign senior technical resources to prioritize investigation of the CS‑500 error and restore platform access for the affected users.

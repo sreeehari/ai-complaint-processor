@@ -1,0 +1,14 @@
+# Core dependencies
+pydantic>=2.0
+pydantic-settings>=2.0
+httpx>=0.25.0
+pdfplumber>=0.10.0
+python-docx>=1.1.0
+
+# For generating sample PDF/DOCX test data (generate_sample_data.py)
+reportlab>=4.0.0
+
+# ── LLM Providers (uncomment the one you are using) ──────────────────────
+# openai>=1.0.0
+# google-generativeai>=0.8.0
+# Ollama: no extra package needed – uses the local HTTP API via httpx

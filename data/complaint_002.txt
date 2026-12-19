@@ -1,0 +1,65 @@
+CUSTOMER SUPPORT TICKET
+========================
+Ticket ID      : TKT-20261212-002
+Date Submitted : December 12, 2026
+Priority       : CRITICAL
+
+CUSTOMER DETAILS
+----------------
+Name    : Rajesh Kumar Verma
+Email   : rajesh.verma@techsolutions.in
+Phone   : 044-23456789
+Company : TechSolutions India Pvt. Ltd.
+
+PRODUCT
+-------
+CloudStorage Pro – Business Plan (50-user licence)
+Contract Reference: CSP-BIZ-2024-7731
+
+ISSUE DESCRIPTION
+-----------------
+Since December 9, 2026, all 50 users in our organisation are completely unable
+to access the cloud storage platform – both via the web portal and the mobile
+application. Every login attempt returns error code CS-500 ("Internal Server
+Error"). File synchronisation has also halted entirely.
+
+Troubleshooting steps already attempted:
+  1. Cleared browser cache and cookies across Chrome, Firefox, and Edge.
+  2. Tested on multiple devices (laptops and mobile phones).
+  3. Checked network connectivity – all other internet services work normally.
+  4. Contacted Tier-1 support on December 10 – agent promised resolution within
+     24 hours; issue is still unresolved as of this submission.
+  5. Sent follow-up email on December 11 – no response received.
+
+BUSINESS IMPACT
+---------------
+CRITICAL – All 50 employees are blocked from accessing project files, client
+deliverables, and internal documentation. Estimated business loss: INR 2,00,000
+per day. A major client presentation is scheduled for December 14, 2026, and
+inability to access files will result in contractual penalties.
+
+ESCALATION REQUEST
+------------------
+Immediate escalation to Level 2 / Level 3 technical support is required. The
+issue must be resolved or a workaround provided within 12 hours of this
+submission. If not resolved, we will be forced to invoke the SLA breach clause
+in our contract.
+
+PREVIOUS INTERACTIONS
+---------------------
+- December 10, 11:00 AM: Phone call – Tier-1 agent (ID: AGT-4421) promised
+  24-hour resolution. No follow-up received.
+- December 11, 09:30 AM: Email sent to support@cloudprovider.com – no response.
+
+No supporting documents attached, but system logs (error CS-500) are accessible
+via the admin portal under account CSP-BIZ-2024-7731.
+
+-------------------------------------------------------------------
+AGENT NOTES (Internal Use Only)
+-------------------------------------------------------------------
+Reviewed account CSP-BIZ-2024-7731. Error CS-500 appears to be linked to a
+backend database migration that began on December 9. Escalation to Level 3
+infrastructure team initiated. Customer to be contacted within 2 hours with
+status update. SLA breach window: December 13, 06:00 AM.
+
+Current Status : Escalated – Level 3 Ticket #INF-2026-9981 raised

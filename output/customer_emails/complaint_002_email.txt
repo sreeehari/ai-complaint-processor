@@ -1,0 +1,14 @@
+Subject: Update on Your CloudStorage Pro Service Outage  
+
+Dear Rajesh Kumar Verma,
+
+Thank you for bringing the outage affecting all 50 of your users to our attention. We understand how critical access to CloudStorage Pro is for your operations, and we sincerely apologize for the inconvenience caused by the CS‑500 internal server error.
+
+Our engineering team is actively reviewing the issue, and the case has been escalated for priority handling. We are working to restore service as quickly as possible.
+
+We will keep you informed of our progress and provide another update within the next few hours, or sooner if we have a resolution.
+
+Thank you for your patience and understanding.
+
+Sincerely,  
+Customer Support Team

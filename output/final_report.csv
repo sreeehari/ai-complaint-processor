@@ -1,0 +1,16 @@
+file_name,processing_status,customer_name,email,phone,complaint_category,is_complaint,escalation_required,supporting_document_available,overall_case_status,error_message
+complaint_001.pdf,success,Priya Sharma,priya.sharma@email.com,+91-9876543210,Billing,True,True,True,In Progress,
+complaint_001.txt,success,Priya Sharma,priya.sharma@email.com,+91-9876543210,Billing,True,True,True,In Progress,
+complaint_002.pdf,success,Rajesh Kumar Verma,rajesh.verma@techsolutions.in,044-23456789,Technical,True,True,False,Escalated,
+complaint_002.txt,partial,Rajesh Kumar Verma,rajesh.verma@techsolutions.in,044-23456789,Technical,True,True,False,Escalated,"Email/summary generation failed: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+complaint_003.docx,failed,,,,,,,,,"Extraction failed: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+complaint_003.txt,failed,,,,,,,,,"Extraction failed: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+complaint_004.docx,failed,,,,,,,,,"Extraction failed: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+complaint_004.txt,failed,,,,,,,,,"Extraction failed: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+complaint_005.txt,failed,,,,,,,,,"Extraction failed: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"

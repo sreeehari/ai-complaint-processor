@@ -1,0 +1,59 @@
+Order Complaint Form
+====================
+Submission Date : December 13, 2026
+Reference No.   : COMP-ORD-2026-003
+
+CUSTOMER INFORMATION
+--------------------
+Name    : Anita Desai
+Email   : anita.desai92@gmail.com
+Phone   : 9988776655
+City    : Mumbai, Maharashtra
+
+ORDER DETAILS
+-------------
+Order ID        : ORD-2026-MUM-78432
+Order Date      : December 1, 2026
+Expected Delivery: December 7, 2026 (Standard 6-day shipping)
+Items Ordered   : Premium Ergonomic Laptop Stand (×1) + Wireless Keyboard (×1)
+Order Value     : INR 4,850 (paid in full at checkout via UPI)
+
+COMPLAINT
+---------
+My order has not been delivered even after 12 days from the order date – that is
+6 days past the promised delivery date. The online tracking portal has shown
+"Out for Delivery" since December 7, 2026, and there has been no status update
+since. I have been home all day every day and no delivery agent has visited.
+
+When I called the customer helpline on December 10, the representative told me
+they "cannot locate the package" and asked me to wait 48 more hours. I waited,
+called again on December 12, and was given the same response.
+
+I require this equipment urgently for my newly set-up home office. The delay is
+causing direct financial loss as I am unable to work efficiently.
+
+REQUESTED RESOLUTION
+--------------------
+Option A: Deliver the item by December 15, 2026, with a written assurance.
+Option B: If delivery is not possible, process a full refund of INR 4,850
+          within 24 hours.
+In either case, I expect appropriate compensation (discount voucher or partial
+refund) for the significant delay and inconvenience.
+
+SUPPORTING DOCUMENTS ATTACHED
+------------------------------
+Yes – order confirmation email (Order ID: ORD-2026-MUM-78432) and tracking
+portal screenshot showing "Out for Delivery" since December 7, 2026.
+
+-------------------------------------------------------------------
+AGENT NOTES (Internal Use Only)
+-------------------------------------------------------------------
+Investigated with logistics partner. Package was scanned at the Mumbai regional
+hub on December 7 but was misrouted to the wrong delivery zone. Current
+whereabouts of the parcel are unconfirmed – likely lost in transit.
+
+Recommendation: Initiate replacement shipment (express delivery, 2-day) OR
+process full refund immediately as per customer preference. Compensation voucher
+of INR 300 to be applied regardless of chosen resolution.
+
+Case Status : Open – Urgent action required by December 15, 2026

@@ -1,0 +1,49 @@
+Customer Complaint Record
+==========================
+Date       : December 10, 2026
+Case ID    : CC-2026-001
+
+CUSTOMER INFORMATION
+--------------------
+Name    : Priya Sharma
+Email   : priya.sharma@email.com
+Phone   : +91-9876543210
+Address : 42 MG Road, Bangalore – 560001
+
+PRODUCT / SERVICE
+-----------------
+Internet Subscription Plan – 100 Mbps Fiber (Monthly)
+
+COMPLAINT DESCRIPTION
+---------------------
+I have been charged twice for my November 2026 subscription. My bank account
+shows two deductions of INR 1,499 each – one on November 5, 2026 and a second
+on November 7, 2026. I raised this with the helpline on November 20 (Ticket
+#HLP-98765) and was told it would be resolved within 48 hours; however, it is
+now December 10 and I have received no refund and no communication.
+
+I have been a loyal customer for over three years and this is the first time
+such an error has occurred. The duplicate charge has caused an overdraft fee on
+my bank account, adding further inconvenience.
+
+EXPECTED RESOLUTION
+-------------------
+Immediate refund of INR 1,499 (the duplicate charge) plus reimbursement of the
+INR 200 overdraft fee charged by my bank as a direct result of this error.
+
+SUPPORTING DOCUMENTS
+--------------------
+Bank statement screenshot (attached) showing both transactions on November 5
+and November 7, 2026.
+
+-------------------------------------------------------------------
+AGENT NOTES (Internal Use Only)
+-------------------------------------------------------------------
+Duplicate transaction confirmed in billing system. Original charge on Nov 5
+is valid; second charge on Nov 7 is an erroneous duplicate triggered by a
+failed payment retry. Escalating to billing team for refund processing.
+Refund of INR 1,499 to be credited within 5–7 working days.
+Overdraft reimbursement claim forwarded to Accounts for review.
+
+Resolution Status : In Progress
+Last Updated      : December 8, 2026

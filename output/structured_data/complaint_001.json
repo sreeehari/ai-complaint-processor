@@ -1,0 +1,12 @@
+{
+  "customer_name": "Priya Sharma",
+  "email": "priya.sharma@email.com",
+  "phone": "+91-9876543210",
+  "complaint_category": "Billing",
+  "issue_description": "Duplicate billing charge for November 2026 subscription resulting in two INR 1,499 deductions.",
+  "resolution_provided": "Refund of INR 1,499 to be credited within 5\u20137 working days. Overdraft reimbursement claim forwarded to Accounts for review.",
+  "is_complaint": true,
+  "escalation_required": true,
+  "supporting_document_available": true,
+  "overall_case_status": "In Progress"
+}
