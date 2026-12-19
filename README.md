@@ -24,7 +24,6 @@ An end-to-end, production-oriented GenAI batch workflow that ingests customer co
 14. [Concepts Demonstrated](#14-concepts-demonstrated)
 15. [Limitations](#15-limitations)
 16. [Demo](#16-demo)
-17. [Submission Checklist](#17-submission-checklist)
 
 ---
 
@@ -567,57 +566,6 @@ Record a short screen capture (3–5 minutes) showing:
 **Free screen recording tools:**
 - macOS: `Cmd + Shift + 5` → Record Selected Portion
 - Upload to Google Drive or YouTube (unlisted) and include the link in your submission
-
----
-
-## 17. Submission Checklist
-
-Before submitting, verify the following:
-
-### Code Quality
-- [ ] `python main.py` runs without errors
-- [ ] All 9 documents show `processing_status: success` in `final_report.csv`
-- [ ] `output/structured_data/` contains valid JSON files
-- [ ] `output/customer_emails/` contains professional email text files
-- [ ] `output/case_summaries/` contains structured summary text files
-
-### Screenshots to Take for Submission
-
-Take the following screenshots and include them in a `screenshots/` folder or embed in your submission form:
-
-1. **Terminal — Successful Run**
-   - Run `python main.py` and screenshot the full terminal output showing `Success: 9`
-
-2. **Output Folder Structure**
-   - Run `find output -type f | sort` and screenshot the terminal, OR take a Finder/Explorer screenshot of the `output/` folder
-
-3. **Sample Structured JSON**
-   - Open `output/structured_data/complaint_001.json` and screenshot it
-
-4. **Sample Customer Email**
-   - Open `output/customer_emails/complaint_001_email.txt` and screenshot it
-
-5. **Sample Case Summary**
-   - Open `output/case_summaries/complaint_001_summary.txt` and screenshot it
-
-6. **Final Report CSV**
-   - Open `output/final_report.csv` in Excel/Numbers/VSCode and screenshot it showing all rows
-
-7. **Project File Structure**
-   - Run `find . -not -path './venv/*' -not -path './.git/*' -type f | sort` and screenshot
-
-### Repository
-- [ ] Code pushed to a **public GitHub repository**
-- [ ] Repository name is descriptive (e.g., `ai-complaint-processor` or `genai-final-project`)
-- [ ] `.env` is **NOT** committed (only `.env.example`)
-- [ ] `venv/` is **NOT** committed (add to `.gitignore`)
-- [ ] `output/` files committed as sample output evidence
-
-### Submission
-Check your program portal / email for the exact submission link. You will typically need to provide:
-- GitHub repository URL
-- Brief description of your approach
-- Screenshots as described above
 
 ---
 
