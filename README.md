@@ -550,25 +550,6 @@ complaint-processor/
 
 ---
 
-## 16. Demo
-
-### Option A — Run It Yourself (Recommended)
-Follow Sections 7–10 to install and run the pipeline. The full run on 9 documents takes under 2 minutes with Groq.
-
-### Option B — Demo Video
-Record a short screen capture (3–5 minutes) showing:
-1. The `data/` folder with input files
-2. `python main.py` running in the terminal
-3. The final log showing `Success: 9`
-4. Opening one output file from each of `structured_data/`, `customer_emails/`, `case_summaries/`
-5. Opening `final_report.csv`
-
-**Free screen recording tools:**
-- macOS: `Cmd + Shift + 5` → Record Selected Portion
-- Upload to Google Drive or YouTube (unlisted) and include the link in your submission
-
----
-
 ## Quick Reference
 
 ```bash
